@@ -1,11 +1,33 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import VuzKarta from "../components/VuzKarta.jsx";
-import vozy from "../data/vozy.js";
+import supabase from "../supabase.js";
 
 export default function NabidkaVozu() {
+  const [vozy, setVozy] = useState([]);
+  const [nacitani, setNacitani] = useState(true);
+  const [chyba, setChyba] = useState(false);
+
   const [znacka, setZnacka] = useState("");
   const [palivo, setPalivo] = useState("");
   const [maxCena, setMaxCena] = useState("");
+
+  useEffect(() => {
+    async function nacistVozy() {
+      const { data, error } = await supabase
+        .from("vozy")
+        .select("*")
+        .eq("viditelne", true)
+        .order("id");
+
+      if (error) {
+        setChyba(true);
+      } else {
+        setVozy(data);
+      }
+      setNacitani(false);
+    }
+    nacistVozy();
+  }, []);
 
   const znacky = [...new Set(vozy.map((v) => v.znacka))];
 
@@ -49,14 +71,20 @@ export default function NabidkaVozu() {
             </label>
           </div>
 
-          <p className="sedy-tmavy">Nalezeno vozů: {vyfiltrovane.length}</p>
+          {nacitani && <p>Načítám vozy…</p>}
+          {chyba && <p>Vozy se nepodařilo načíst. Zkuste to prosím později.</p>}
 
-          {vyfiltrovane.length === 0 ? (
-            <p>Žádný vůz neodpovídá filtrům.</p>
-          ) : (
-            <div className="mrizka-3">
-              {vyfiltrovane.map((vuz) => <VuzKarta key={vuz.id} vuz={vuz} />)}
-            </div>
+          {!nacitani && !chyba && (
+            <>
+              <p className="sedy-tmavy">Nalezeno vozů: {vyfiltrovane.length}</p>
+              {vyfiltrovane.length === 0 ? (
+                <p>Žádný vůz neodpovídá filtrům.</p>
+              ) : (
+                <div className="mrizka-3">
+                  {vyfiltrovane.map((vuz) => <VuzKarta key={vuz.id} vuz={vuz} />)}
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>

@@ -1,10 +1,31 @@
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import vozy from "../data/vozy.js";
+import supabase from "../supabase.js";
 import { formatCena, formatKm } from "../format.js";
 
 export default function DetailVozu() {
   const { id } = useParams();
-  const vuz = vozy.find((v) => v.id === Number(id));
+  const [vuz, setVuz] = useState(null);
+  const [nacitani, setNacitani] = useState(true);
+
+  useEffect(() => {
+    async function nacistVuz() {
+      const { data } = await supabase
+        .from("vozy")
+        .select("*")
+        .eq("id", id)
+        .eq("viditelne", true)
+        .maybeSingle();
+
+      setVuz(data);
+      setNacitani(false);
+    }
+    nacistVuz();
+  }, [id]);
+
+  if (nacitani) {
+    return <p className="container section">Načítám vůz…</p>;
+  }
 
   if (!vuz) {
     return <p className="container section">Vůz nebyl nalezen. <Link to="/nabidka-vozu">Zpět na nabídku</Link></p>;
@@ -15,7 +36,12 @@ export default function DetailVozu() {
       <div className="container detail">
         <div>
           <Link to="/nabidka-vozu">← Zpět na nabídku</Link>
-          <div className="vuz-foto velka">Fotografie vozu</div>
+          {vuz.fotka ? (
+            <img src={vuz.fotka} alt={vuz.znacka + " " + vuz.model} className="vuz-foto velka" />
+          ) : (
+            <div className="vuz-foto velka">Fotografie vozu</div>
+          )}
+          {vuz.demonstracni && <span className="stitek-demo">Demonstrační vůz</span>}
           <h1 className="tmavy">{vuz.znacka} {vuz.model}</h1>
           <p className="sedy-tmavy">{vuz.verze}</p>
           <table className="parametry">
@@ -33,7 +59,6 @@ export default function DetailVozu() {
           <p>Máte o vůz zájem? Zavolejte nám.</p>
           <p className="footer-tel">+420 739 662 964</p>
           <Link to="/kontakt" className="btn">Poslat dotaz</Link>
-          
         </aside>
       </div>
     </section>

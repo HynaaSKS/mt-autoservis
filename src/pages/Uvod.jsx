@@ -1,6 +1,7 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import VuzKarta from "../components/VuzKarta.jsx";
-import vozy from "../data/vozy.js";
+import supabase from "../supabase.js";
 import SmluvniPojistovny from "./SmluvniPojistovny.jsx";
 
 const sluzby = [
@@ -18,7 +19,21 @@ const kroky = [
 ];
 
 export default function Uvod() {
-  const prvniTriVozy = vozy.slice(0, 3);
+  const [prvniTriVozy, setPrvniTriVozy] = useState([]);
+
+  useEffect(() => {
+    async function nacistVozy() {
+      const { data } = await supabase
+        .from("vozy")
+        .select("*")
+        .eq("viditelne", true)
+        .order("id")
+        .limit(3);
+
+      if (data) setPrvniTriVozy(data);
+    }
+    nacistVozy();
+  }, []);
 
   return (
     <>

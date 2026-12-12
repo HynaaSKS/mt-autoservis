@@ -67,6 +67,8 @@ h3 { margin: 0 0 .4em; }
 .vuz-cena { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #dce1e5; margin-top: 1rem; padding-top: 1rem; }
 .vuz-cena strong { font-size: 1.4rem; }
 .vuz-cena a { color: var(--modra-tlacitko); font-weight: 600; font-size: .8rem; }
+img.vuz-foto { width: 100%; object-fit: cover; display: block; }
+.stitek-demo { display: inline-block; background: #f2c94c; color: #1a1a1a; font-size: .7rem; font-weight: 600; text-transform: uppercase; padding: .2rem .5rem; margin-bottom: .5rem; }
 
 .filtry { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; background: #fff; padding: 1.25rem; border: 1px solid #dce1e5; margin-bottom: 1rem; }
 label { display: grid; gap: .3rem; font-size: .8rem; font-weight: 600; }
