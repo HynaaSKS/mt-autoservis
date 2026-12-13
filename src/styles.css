@@ -115,3 +115,15 @@ input, select, textarea { padding: .7rem; border: 1px solid #c5cbd3; font: inher
 .admin-login { max-width: 420px; }
 .admin-hlavicka { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
 .chyba { color: #c0392b; font-weight: 600; margin: 0; }
+
+.btn-obrys-svetly { background: transparent; color: var(--modra-tlacitko); }
+.admin-tabulka { width: 100%; border-collapse: collapse; background: #fff; font-size: .85rem; }
+.admin-tabulka th, .admin-tabulka td { text-align: left; padding: .7rem; border-bottom: 1px solid #e3e7eb; }
+.admin-tabulka tr.skryty { color: #9aa3ad; }
+.admin-akce { display: flex; gap: 1rem; align-items: center; }
+.admin-akce a, .admin-akce button { color: var(--modra-tlacitko); font-weight: 600; background: none; border: none; padding: 0; cursor: pointer; font: inherit; }
+
+.admin-formular { max-width: 720px; }
+.dva-sloupce { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.zaskrtavaci { display: flex; align-items: center; gap: .5rem; }
+.admin-nahled { width: 200px; height: 130px; object-fit: cover; }
