@@ -6,6 +6,8 @@ import Sluzby from "./pages/Sluzby.jsx";
 import NabidkaVozu from "./pages/NabidkaVozu.jsx";
 import DetailVozu from "./pages/DetailVozu.jsx";
 import Kontakt from "./pages/Kontakt.jsx";
+import AdminLogin from "./pages/AdminLogin.jsx";
+import Admin from "./pages/Admin.jsx";
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
           <Route path="/nabidka-vozu/:id" element={<DetailVozu />} />
           <Route path="/kontakt" element={<Kontakt />} />
           <Route path="*" element={<p className="container section">Stránka nenalezena.</p>} />
+           <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<Admin />} />
         </Routes>
       </main>
       <Footer />

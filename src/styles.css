@@ -111,3 +111,7 @@ input, select, textarea { padding: .7rem; border: 1px solid #c5cbd3; font: inher
   .pojistovny-obsah { grid-template-columns: 1fr; gap: 2.5rem; }
   .pojistovny-mrizka { grid-template-columns: repeat(2, 1fr); }
 }
+
+.admin-login { max-width: 420px; }
+.admin-hlavicka { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.chyba { color: #c0392b; font-weight: 600; margin: 0; }
