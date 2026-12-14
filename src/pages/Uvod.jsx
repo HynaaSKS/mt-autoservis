@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import VuzKarta from "../components/VuzKarta.jsx";
+import Mapa from "../components/Mapa.jsx";
 import supabase from "../supabase.js";
 import SmluvniPojistovny from "./SmluvniPojistovny.jsx";
 
@@ -103,6 +104,8 @@ export default function Uvod() {
       </section>
 
       <SmluvniPojistovny />
+
+      <Mapa />
 
       <section className="modry-pruh velky">
         <div className="container">

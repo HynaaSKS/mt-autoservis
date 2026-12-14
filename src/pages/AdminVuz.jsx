@@ -17,12 +17,17 @@ const prazdnyVuz = {
   viditelne: true,
 };
 
+function nazevZAdresy(adresa) {
+  return adresa.split("/fotky/").pop();
+}
+
 export default function AdminVuz() {
   const { id } = useParams();
   const jeNovy = id === "novy";
   const navigate = useNavigate();
 
   const [vuz, setVuz] = useState(prazdnyVuz);
+  const [puvodniFotka, setPuvodniFotka] = useState("");
   const [soubor, setSoubor] = useState(null);
   const [ukladani, setUkladani] = useState(false);
   const [chyba, setChyba] = useState("");
@@ -42,7 +47,10 @@ export default function AdminVuz() {
           .eq("id", id)
           .maybeSingle();
 
-        if (nalezeny) setVuz(nalezeny);
+        if (nalezeny) {
+          setVuz(nalezeny);
+          setPuvodniFotka(nalezeny.fotka || "");
+        }
       }
     }
     nacist();
@@ -51,6 +59,11 @@ export default function AdminVuz() {
   function zmena(e) {
     const { name, value, type, checked } = e.target;
     setVuz({ ...vuz, [name]: type === "checkbox" ? checked : value });
+  }
+
+  function odstranitFotku() {
+    setVuz({ ...vuz, fotka: "" });
+    setSoubor(null);
   }
 
   async function ulozit(e) {
@@ -87,7 +100,7 @@ export default function AdminVuz() {
       prevodovka: vuz.prevodovka,
       cena: Number(vuz.cena),
       popis: vuz.popis,
-      fotka: adresaFotky,
+      fotka: adresaFotky || null,
       demonstracni: vuz.demonstracni,
       viditelne: vuz.viditelne,
     };
@@ -103,6 +116,11 @@ export default function AdminVuz() {
       setChyba("Vůz se nepodařilo uložit.");
       setUkladani(false);
       return;
+    }
+
+    // stará fotka byla odstraněna nebo nahrazena, smažeme ji i z úložiště
+    if (puvodniFotka && puvodniFotka !== adresaFotky) {
+      await supabase.storage.from("fotky").remove([nazevZAdresy(puvodniFotka)]);
     }
 
     navigate("/admin");
@@ -172,19 +190,22 @@ export default function AdminVuz() {
             <textarea name="popis" value={vuz.popis || ""} onChange={zmena} rows="4" />
           </label>
 
-          <label>
-            Fotografie
-            {vuz.fotka && <img src={vuz.fotka} alt="Současná fotka" className="admin-nahled" />}
+          <div className="admin-fotka">
+            <span className="popisek">Fotografie</span>
+            {vuz.fotka && (
+              <div className="admin-fotka-nahled">
+                <img src={vuz.fotka} alt="Současná fotka" className="admin-nahled" />
+                <button type="button" className="tlacitko-odstranit" onClick={odstranitFotku}>
+                  Odstranit fotku
+                </button>
+              </div>
+            )}
             <input type="file" accept="image/*" onChange={(e) => setSoubor(e.target.files[0])} />
-          </label>
+          </div>
 
           <label className="zaskrtavaci">
             <input type="checkbox" name="viditelne" checked={vuz.viditelne} onChange={zmena} />
             Zobrazit v nabídce
-          </label>
-          <label className="zaskrtavaci">
-            <input type="checkbox" name="demonstracni" checked={vuz.demonstracni} onChange={zmena} />
-            Demonstrační vůz
           </label>
 
           {chyba && <p className="chyba">{chyba}</p>}

@@ -1,10 +1,11 @@
 import { useState } from "react";
+import Mapa from "../components/Mapa.jsx";
 
 export default function Kontakt() {
   const [odeslano, setOdeslano] = useState(false);
 
   function odeslat(e) {
-    e.preventDefault(); 
+    e.preventDefault();
     setOdeslano(true);
   }
 
@@ -45,6 +46,8 @@ export default function Kontakt() {
           </div>
         </div>
       </section>
+
+      <Mapa />
     </>
   );
 }
