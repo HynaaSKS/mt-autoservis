@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import supabase from "../supabase.js";
 import { formatCena, formatKm } from "../format.js";
+import ProhlidkaFormular from "../components/ProhlidkaFormular.jsx";
 
 export default function DetailVozu() {
   const { id } = useParams();
@@ -54,11 +55,12 @@ export default function DetailVozu() {
           </table>
           <p>{vuz.popis}</p>
         </div>
-        <aside className="detail-panel">
+          <aside className="detail-panel">
           <p className="detail-cena">{formatCena(vuz.cena)}</p>
           <p>Máte o vůz zájem? Zavolejte nám.</p>
           <p className="footer-tel">+420 739 662 964</p>
-          <Link to="/kontakt" className="btn">Poslat dotaz</Link>
+          <hr className="oddelovac" />
+          <ProhlidkaFormular vuz={vuz} />
         </aside>
       </div>
     </section>

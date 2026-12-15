@@ -136,3 +136,7 @@ input, select, textarea { padding: .7rem; border: 1px solid #c5cbd3; font: inher
 .tlacitko-odstranit { background: none; border: 1px solid #c0392b; color: #c0392b; padding: .5rem 1rem; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
 
 .mapa { width: 100%; height: 400px; border: 1px solid var(--okraj); display: block; margin-top: 1rem; }
+
+.oddelovac { border: none; border-top: 1px solid var(--okraj); margin: 1.5rem 0; }
+.mala-poznamka { font-size: .7rem; color: var(--sedy); margin: 0; }
+.admin-nadpis { margin-top: 3rem; }

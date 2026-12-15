@@ -6,6 +6,7 @@ import { formatCena } from "../format.js";
 export default function Admin() {
   const [uzivatel, setUzivatel] = useState(null);
   const [vozy, setVozy] = useState([]);
+  const [prohlidky, setProhlidky] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -17,6 +18,7 @@ export default function Admin() {
       } else {
         setUzivatel(data.session.user);
         nacistVozy();
+        nacistProhlidky();
       }
     }
     zkontrolovatPrihlaseni();
@@ -29,6 +31,14 @@ export default function Admin() {
       .order("id");
 
     if (data) setVozy(data);
+  }
+   async function nacistProhlidky() {
+    const { data } = await supabase
+      .from("prohlidky")
+      .select("*, vozy(znacka, model)")
+      .order("vytvoreno", { ascending: false });
+
+    if (data) setProhlidky(data);
   }
 
   async function zmenitViditelnost(vuz) {
@@ -91,6 +101,37 @@ export default function Admin() {
             ))}
           </tbody>
         </table>
+                <h2 className="tmavy admin-nadpis">Žádosti o prohlídku</h2>
+        {prohlidky.length === 0 ? (
+          <p>Zatím žádné žádosti.</p>
+        ) : (
+          <table className="admin-tabulka">
+            <thead>
+              <tr>
+                <th>Přišlo</th>
+                <th>Vůz</th>
+                <th>Jméno</th>
+                <th>Telefon</th>
+                <th>E-mail</th>
+                <th>Termín</th>
+                <th>Poznámka</th>
+              </tr>
+            </thead>
+            <tbody>
+              {prohlidky.map((p) => (
+                <tr key={p.id}>
+                  <td>{new Date(p.vytvoreno).toLocaleDateString("cs-CZ")}</td>
+                  <td>{p.vozy ? p.vozy.znacka + " " + p.vozy.model : "–"}</td>
+                  <td>{p.jmeno}</td>
+                  <td><a href={"tel:" + p.telefon}>{p.telefon}</a></td>
+                  <td>{p.email || "–"}</td>
+                  <td>{p.termin ? new Date(p.termin).toLocaleDateString("cs-CZ") : "–"}</td>
+                  <td>{p.poznamka || "–"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </section>
   );
