@@ -118,7 +118,6 @@ export default function AdminVuz() {
       return;
     }
 
-    // stará fotka byla odstraněna nebo nahrazena, smažeme ji i z úložiště
     if (puvodniFotka && puvodniFotka !== adresaFotky) {
       await supabase.storage.from("fotky").remove([nazevZAdresy(puvodniFotka)]);
     }

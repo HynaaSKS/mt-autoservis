@@ -43,8 +43,7 @@ h3 { margin: 0 0 .4em; }
 .topbar { background: var(--pozadi); color: var(--sedy); font-size: .7rem; }
 .topbar-obsah { display: flex; justify-content: space-between; padding: .5rem 0; }
 .header-obsah { display: flex; justify-content: space-between; align-items: center; min-height: 90px; }
-.logo { font-size: 1.6rem; font-weight: 700; }
-.logo span { color: var(--modra); }
+.logo-obrazek { display: block; height: 58px; width: auto; }
 .menu { display: flex; gap: 2rem; align-items: center; font-size: .9rem; }
 .menu a.active { color: var(--modra); border-bottom: 2px solid var(--modra); }
 .tlacitko-menu { display: none; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; }
