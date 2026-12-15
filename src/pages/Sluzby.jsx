@@ -14,6 +14,8 @@ const sluzby = [
 export default function Sluzby() {
   return (
     <>
+      <title>Naše služby | MT AUTOSERVIS Sobotka</title>
+      <meta name="description" content="Mechanický servis, karosárna a lakovna, klimatizace, geometrie, STK a autoskla. Servis vozů všech značek v Sobotce." />
       <section className="hero maly">
         <div className="container">
           <p className="nadpisek">Naše služby</p>

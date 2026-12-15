@@ -40,6 +40,8 @@ export default function NabidkaVozu() {
 
   return (
     <>
+      <title>Nabídka vozů | MT AUTOSERVIS Sobotka</title>
+      <meta name="description" content="Ojeté vozy na prodej v Sobotce. Filtrujte podle značky, paliva a ceny a domluvte si prohlídku." />
       <section className="hero maly">
         <div className="container">
           <p className="nadpisek">Nabídka vozů</p>

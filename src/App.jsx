@@ -21,7 +21,7 @@ export default function App() {
           <Route path="/nabidka-vozu" element={<NabidkaVozu />} />
           <Route path="/nabidka-vozu/:id" element={<DetailVozu />} />
           <Route path="/kontakt" element={<Kontakt />} />
-          <Route path="*" element={<p className="container section">Stránka nenalezena.</p>} />
+          <Route path="*" element={<p className="container section"><title>Stránka nenalezena | MT AUTOSERVIS</title>Stránka nenalezena.</p>} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/vuz/:id" element={<AdminVuz />} />

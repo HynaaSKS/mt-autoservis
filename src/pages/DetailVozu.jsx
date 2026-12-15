@@ -34,6 +34,8 @@ export default function DetailVozu() {
 
   return (
     <section className="section svetla">
+      <title>{vuz.znacka + " " + vuz.model + " | MT AUTOSERVIS Sobotka"}</title>
+      <meta name="description" content={vuz.znacka + " " + vuz.model + ", " + vuz.rok + ", " + vuz.km + " km, " + vuz.palivo + ". Cena " + vuz.cena + " Kč."} />
       <div className="container detail">
         <div>
           <Link to="/nabidka-vozu">← Zpět na nabídku</Link>

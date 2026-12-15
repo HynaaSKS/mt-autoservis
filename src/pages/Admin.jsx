@@ -61,6 +61,8 @@ export default function Admin() {
 
   return (
     <section className="section svetla">
+    <title>Administrace | MT AUTOSERVIS</title>
+      <meta name="robots" content="noindex" />
       <div className="container">
         <div className="admin-hlavicka">
           <h1 className="tmavy">Administrace</h1>

@@ -38,6 +38,8 @@ export default function Uvod() {
 
   return (
     <>
+     <title>MT AUTOSERVIS Sobotka – autoservis a autolakovna</title>
+      <meta name="description" content="Autoservis a autolakovna v Sobotce. Servis vozidel všech značek, opravy karoserie, lakování a nabídka ojetých vozů." />
       <section className="hero">
         <div className="container">
           <p className="nadpisek">MT AUTOSERVIS · SOBOTKA</p>

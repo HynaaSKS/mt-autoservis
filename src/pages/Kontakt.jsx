@@ -11,6 +11,8 @@ export default function Kontakt() {
 
   return (
     <>
+      <title>Kontakt | MT AUTOSERVIS Sobotka</title>
+      <meta name="description" content="Spyšovská 297, Sobotka. Objednání servisu na +420 739 662 964, otevřeno Po–Pá 7:00–16:00." />
       <section className="hero maly">
         <div className="container">
           <p className="nadpisek">Kontakt</p>

@@ -127,6 +127,8 @@ export default function AdminVuz() {
 
   return (
     <section className="section svetla">
+    <title>Administrace | MT AUTOSERVIS</title>
+      <meta name="robots" content="noindex" />
       <div className="container admin-formular">
         <Link to="/admin">← Zpět do administrace</Link>
         <h1 className="tmavy">{jeNovy ? "Přidat vůz" : "Upravit vůz"}</h1>

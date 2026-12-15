@@ -26,6 +26,8 @@ export default function AdminLogin() {
 
   return (
     <section className="section svetla">
+    <title>Administrace | MT AUTOSERVIS</title>
+      <meta name="robots" content="noindex" />
       <div className="container admin-login">
         <h1 className="tmavy">Přihlášení do administrace</h1>
         <form className="formular" onSubmit={prihlasit}>
