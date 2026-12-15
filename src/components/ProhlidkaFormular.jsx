@@ -44,7 +44,7 @@ export default function ProhlidkaFormular({ vuz }) {
       <h3>Domluvit prohlídku</h3>
       <p className="sedy">Vůz: {vuz.znacka} {vuz.model}</p>
       <label>Jméno<input value={jmeno} onChange={(e) => setJmeno(e.target.value)} required /></label>
-      <label>Telefon<input type="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} required /></label>
+      <label>Telefon<input type="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} pattern="[+0-9 ]{9,}" title="Zadejte telefon alespoň s 9 číslicemi" required /></label>
       <label>E-mail<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
       <label>Kdy by se vám hodilo<input type="date" value={termin} min={dnes} onChange={(e) => setTermin(e.target.value)} /></label>
       <label>Poznámka<textarea rows="3" value={poznamka} onChange={(e) => setPoznamka(e.target.value)} /></label>
